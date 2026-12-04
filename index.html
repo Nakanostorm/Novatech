@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech Hardware | Componentes de Alto Rendimiento</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nova: {
+                            bg: '#0b1120',
+                            card: '#111827',
+                            border: '#1f2937',
+                            accent: '#06b6d4', // Cyan 500
+                            accentHover: '#22d3ee', // Cyan 400
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para animaciones y barra de desplazamiento */
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Efecto de brillo sutil tecnológico */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center space-x-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">Nova<span class="text-cyan-400">Tech</span></span>
+                </button>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors text-cyan-400 bg-slate-900">
+                        Inicio
+                    </button>
+                    <button onclick="navigateTo('catalog')" id="nav-catalog" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                        Catálogo
+                    </button>
+                    <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                        Contacto e Info
+                    </button>
+                </nav>
+
+                <!-- Botón Carrito & Menú Móvil -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="navigateTo('cart')" id="nav-cart" class="relative flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-500/60 text-slate-200 hover:text-cyan-400 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline text-sm font-medium">Carrito</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-slate-950 bg-cyan-400 rounded-full">0</span>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 py-3 space-y-1">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Inicio</button>
+            <button onclick="navigateTo('catalog'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Catálogo de Hardware</button>
+            <button onclick="navigateTo('cart'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Carrito y Pago</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Contacto e Información</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS (SPA) -->
+    <main class="flex-grow">
+
+        <!-- ==================== VISTA 1: INICIO (REDISEÑO TÉCNICO) ==================== -->
+        <section id="view-home" class="view-section fade-in">
+            <!-- Hero Compacto con Fondo de Cuadrícula -->
+            <div class="relative border-b border-slate-800 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px]">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-mono text-cyan-400 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>HARDWARE DE ALTO RENDIMIENTO · CALI</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Construye tu máquina <span class="text-cyan-400">sin cuellos de botella</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mt-5 leading-relaxed">
+                        Procesadores, tarjetas gráficas, memorias DDR5 y almacenamiento NVMe seleccionados para gaming competitivo, renderizado y estaciones de trabajo.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <button onclick="navigateTo('catalog')" class="px-7 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/20">
+                            Explorar Catálogo Completo
+                        </button>
+                        <button onclick="navigateTo('cart')" class="px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-sm transition-all">
+                            Ir al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Métricas Rápidas -->
+            <div class="bg-slate-900/60 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">24 - 48h</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Despacho asegurado</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-cyan-400">2 Años</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Garantía directa</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">$ 1.5M+</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Envío gratis en Colombia</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-cyan-400">Local 364</p>
+                            <p class="text-xs text-slate-400 mt-0.5">C.C. La Pasarela, Cali</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accesos Directos por Categoría -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
+                <h2 class="text-lg font-bold text-white mb-5">Explorar por componente</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="navigateTo('catalog'); filterCatalog('Procesadores')" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 text-left transition-all group">
+                        <span class="text-xs font-mono text-cyan-400">01 / CPU</span>
+                        <h3 class="text-base font-bold text-white mt-1 group-hover:text-cyan-400 transition-colors">Procesadores →</h3>
+                        <p class="text-xs text-slate-400 mt-1">AMD Ryzen & Intel Core</p>
+                    </button>
+                    <button onclick="navigateTo('catalog'); filterCatalog('Placas de Video')" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 text-left transition-all group">
+                        <span class="text-xs font-mono text-cyan-400">02 / GPU</span>
+                        <h3 class="text-base font-bold text-white mt-1 group-hover:text-cyan-400 transition-colors">Placas de Video →</h3>
+                        <p class="text-xs text-slate-400 mt-1">RTX Series & Radeon RX</p>
+                    </button>
+                    <button onclick="navigateTo('catalog'); filterCatalog('Memorias RAM')" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 text-left transition-all group">
+                        <span class="text-xs font-mono text-cyan-400">03 / RAM</span>
+                        <h3 class="text-base font-bold text-white mt-1 group-hover:text-cyan-400 transition-colors">Memorias RAM →</h3>
+                        <p class="text-xs text-slate-400 mt-1">Kits DDR4 y DDR5</p>
+                    </button>
+                    <button onclick="navigateTo('catalog'); filterCatalog('Almacenamiento')" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 text-left transition-all group">
+                        <span class="text-xs font-mono text-cyan-400">04 / SSD</span>
+                        <h3 class="text-base font-bold text-white mt-1 group-hover:text-cyan-400 transition-colors">Almacenamiento →</h3>
+                        <p class="text-xs text-slate-400 mt-1">Unidades M.2 NVMe</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Productos Destacados en Inicio -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Hardware Destacado</h2>
+                        <p class="text-slate-400 text-sm mt-1">Los componentes más solicitados por nuestra comunidad</p>
+                    </div>
+                    <button onclick="navigateTo('catalog')" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold flex items-center space-x-1">
+                        <span>Ver todo el catálogo</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VISTA 2: CATÁLOGO ==================== -->
+        <section id="view-catalog" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8">
+                <h1 class="text-3xl font-extrabold text-white">Catálogo de Hardware</h1>
+                <p class="text-slate-400 mt-1">Filtra por categoría y arma tu computadora pieza por pieza.</p>
+            </div>
+
+            <!-- Filtros por Categoría -->
+            <div class="flex flex-wrap gap-2 mb-8" id="category-filters">
+                <button onclick="filterCatalog('Todos')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-500 text-slate-950 transition-all">Todos</button>
+                <button onclick="filterCatalog('Procesadores')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Procesadores</button>
+                <button onclick="filterCatalog('Placas de Video')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Placas de Video</button>
+                <button onclick="filterCatalog('Memorias RAM')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Memorias RAM</button>
+                <button onclick="filterCatalog('Almacenamiento')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Almacenamiento</button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Se llena dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VISTA 3: CARRITO Y PAGO SIMULADO ==================== -->
+        <section id="view-cart" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-white">Tu Carrito de Compras</h1>
+                    <p class="text-slate-400 mt-1">Revisa tus componentes y completa el proceso de pago simulado.</p>
+                </div>
+                <button onclick="navigateTo('catalog')" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300 flex items-center space-x-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span>Seguir comprando</span>
+                </button>
+            </div>
+
+            <!-- Estado: Carrito Vacío -->
+            <div id="cart-empty" class="hidden text-center py-16 px-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+                <svg class="w-16 h-16 text-slate-600 mx-auto mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <h2 class="text-xl font-bold text-white mb-2">Tu carrito está vacío</h2>
+                <p class="text-slate-400 mb-6 max-w-md mx-auto">Aún no has agregado componentes. Explora nuestro catálogo para encontrar procesadores, gráficas y más.</p>
+                <button onclick="navigateTo('catalog')" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all">
+                    Ir al Catálogo
+                </button>
+            </div>
+
+            <!-- Estado: Carrito con Productos + Formulario de Pago -->
+            <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Lista de Productos (7 columnas) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="cart-items-list" class="space-y-4">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Resumen y Formulario de Pago Simulado (5 columnas) -->
+                <div class="lg:col-span-5">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 sticky top-24 space-y-6">
+                        <h2 class="text-xl font-bold text-white border-b border-slate-800 pb-4">Resumen y Pago Simulado</h2>
+
+                        <!-- Totales -->
+                        <div class="space-y-2.5 text-sm">
+                            <div class="flex justify-between text-slate-400">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal" class="text-white font-medium">$ 0 COP</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>Envío asegurado (Gratis desde $ 1.500.000)</span>
+                                <span id="cart-shipping" class="text-white font-medium">$ 25.000 COP</span>
+                            </div>
+                            <div class="flex justify-between text-lg font-bold text-white border-t border-slate-800 pt-3">
+                                <span>Total</span>
+                                <span id="cart-total" class="text-cyan-400">$ 0 COP</span>
+                            </div>
+                        </div>
+
+                        <!-- Formulario Ficticio -->
+                        <form id="checkout-form" onsubmit="processSimulatedPayment(event)" class="space-y-4 pt-2 border-t border-slate-800">
+                            <div class="bg-cyan-500/10 border border-cyan-500/20 rounded-xl p-3 text-xs text-cyan-300">
+                                ℹ️ <strong>Modo Simulación:</strong> No ingreses datos bancarios reales. Este proceso es únicamente para demostración académica.
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre Completo</label>
+                                <input type="text" id="pay-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Dirección de Envío</label>
+                                <input type="text" id="pay-address" required placeholder="Ej. Av. Tecnológica 123, Ciudad" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Método de Pago Simulado</label>
+                                <select id="pay-method" onchange="toggleCardFields()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                                    <option value="Tarjeta Ficticia">Tarjeta de Crédito / Débito (Ficticia)</option>
+                                    <option value="Transferencia Simulada">Transferencia Bancaria Simulada</option>
+                                </select>
+                            </div>
+
+                            <div id="card-fields" class="grid grid-cols-2 gap-3">
+                                <div class="col-span-2">
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Número de Tarjeta Ficticia</label>
+                                    <input type="text" id="pay-card" value="4532 •••• •••• 8891" maxlength="19" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Vencimiento</label>
+                                    <input type="text" value="12/28" maxlength="5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">CVV</label>
+                                    <input type="text" value="123" maxlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/20">
+                                Finalizar Compra Simulada
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VISTA 4: CONTACTO E INFORMACIÓN ==================== -->
+        <section id="view-contact" class="view-section hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-10">
+                <h1 class="text-3xl font-extrabold text-white">Contacto e Información</h1>
+                <p class="text-slate-400 mt-1">¿Tienes dudas sobre compatibilidad o envíos? Escríbenos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Información de la Tienda -->
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
+                        <h2 class="text-xl font-bold text-white">Sobre NovaTech Hardware</h2>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Somos una tienda especializada en hardware de alto rendimiento para entusiastas, gamers y profesionales de la creación de contenido. Este sitio web ha sido desarrollado como proyecto académico.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start space-x-3">
+                                <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Ubicación Ficticia</h3>
+                                    <p class="text-sm text-slate-400">Centro Comercial La Pasarela, Local 364, Cali, Valle del Cauca, Colombia</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Horarios de Atención</h3>
+                                    <p class="text-sm text-slate-400">Lunes a Viernes: 9:00 AM - 7:00 PM | Sábados: 10:00 AM - 8:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-white">Correo de Soporte</h3>
+                                    <p class="text-sm text-slate-400">soporte@novatech-ficticio.edu</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aviso de Tratamiento de Datos -->
+                        <div class="pt-4 border-t border-slate-800">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1.5">Tratamiento de Datos Personales</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                De acuerdo con la Ley 1581 de 2012, los datos ingresados en este formulario se usarán únicamente para responder tu consulta o brindarte asesoría técnica. No compartimos ni vendemos tu información a terceros.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                    <h2 class="text-xl font-bold text-white mb-5">Envíanos un Mensaje</h2>
+                    <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tu Nombre</label>
+                            <input type="text" id="contact-name" required placeholder="Nombre completo" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Correo Electrónico</label>
+                            <input type="email" id="contact-email" required placeholder="correo@ejemplo.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mensaje o Consulta</label>
+                            <textarea id="contact-message" rows="4" required placeholder="¿En qué podemos ayudarte?" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none resize-none"></textarea>
+                        </div>
+                        <div class="flex items-start space-x-2.5 pt-1">
+                            <input type="checkbox" id="contact-privacy" required class="mt-0.5 w-4 h-4 rounded border-slate-700 bg-slate-950 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900">
+                            <label for="contact-privacy" class="text-xs text-slate-400 leading-relaxed cursor-pointer">
+                                Acepto la <span class="text-cyan-400 font-semibold">política de tratamiento de datos personales</span> para que NovaTech Hardware responda a mi solicitud.
+                            </label>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                    <!-- Mensaje de confirmación -->
+                    <div id="contact-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm">
+                        ✅ ¡Mensaje enviado con éxito! Nuestro equipo ficticio te responderá pronto.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+            <p>© 2026 <strong class="text-slate-300">NovaTech Hardware</strong>. Centro Comercial La Pasarela, Local 364, Cali, Valle del Cauca, Colombia.</p>
+            <div class="flex space-x-6">
+                <button onclick="navigateTo('home')" class="hover:text-cyan-400 transition-colors">Inicio</button>
+                <button onclick="navigateTo('catalog')" class="hover:text-cyan-400 transition-colors">Catálogo</button>
+                <button onclick="navigateTo('contact')" class="hover:text-cyan-400 transition-colors">Contacto</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE COMPROBANTE DE COMPRA SIMULADA -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in space-y-5">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="text-2xl font-extrabold text-white">¡Compra Simulada Exitosa!</h3>
+                <p class="text-xs text-slate-400">Comprobante generado para fines académicos</p>
+            </div>
+
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">N° de Orden:</span>
+                    <span id="receipt-order" class="font-mono font-bold text-cyan-400">#NT-000000</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Cliente:</span>
+                    <span id="receipt-name" class="text-white font-medium">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Método de Pago:</span>
+                    <span id="receipt-method" class="text-white font-medium">-</span>
+                </div>
+                <div class="flex justify-between border-t border-slate-800 pt-2 mt-2">
+                    <span class="text-slate-300 font-semibold">Total Pagado:</span>
+                    <span id="receipt-total" class="text-emerald-400 font-bold">$ 0 COP</span>
+                </div>
+            </div>
+
+            <button onclick="closeReceiptModal()" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all">
+                Aceptar y Volver al Inicio
+            </button>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-white text-sm font-medium shadow-xl flex items-center space-x-2 fade-in">
+        <span class="text-cyan-400">✓</span>
+        <span id="toast-message">Producto agregado</span>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Formateador de moneda en Pesos Colombianos (COP)
+        function formatCOP(amount) {
+            return '$ ' + new Intl.NumberFormat('es-CO', {
+                maximumFractionDigits: 0
+            }).format(amount) + ' COP';
+        }
+
+        // 1. BASE DE DATOS FICTICIA DE PRODUCTOS (Precios en COP)
+        const products = [
+            {
+                id: 1,
+                name: "AMD Ryzen 7 7800X3D",
+                category: "Procesadores",
+                price: 1650000,
+                specs: "8 Núcleos, 16 Hilos, hasta 5.0 GHz, Socket AM5",
+                featured: true,
+                icon: `<svg class="w-12 h-12 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`
+            },
+            {
+                id: 2,
+                name: "Intel Core i7-14700K",
+                category: "Procesadores",
+                price: 1720000,
+                specs: "20 Núcleos (8P+12E), hasta 5.6 GHz, LGA1700",
+                featured: false,
+                icon: `<svg class="w-12 h-12 text-blue-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`
+            },
+            {
+                id: 3,
+                name: "NVIDIA GeForce RTX 4070 Super",
+                category: "Placas de Video",
+                price: 2650000,
+                specs: "12GB GDDR6X, Ray Tracing, DLSS 3.5",
+                featured: true,
+                icon: `<svg class="w-12 h-12 text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>`
+            },
+            {
+                id: 4,
+                name: "AMD Radeon RX 7800 XT",
+                category: "Placas de Video",
+                price: 2290000,
+                specs: "16GB GDDR6, Arquitectura RDNA 3, 1440p Ultra",
+                featured: false,
+                icon: `<svg class="w-12 h-12 text-rose-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>`
+            },
+            {
+                id: 5,
+                name: "Corsair Vengeance 32GB DDR5",
+                category: "Memorias RAM",
+                price: 495000,
+                specs: "2x16GB, 6000MHz CL30, Perfil AMD EXPO / XMP",
+                featured: true,
+                icon: `<svg class="w-12 h-12 text-purple-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 1.1.9 2 2 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2zm4 4h2m4 0h2m-8 4h8"/></svg>`
+            },
+            {
+                id: 6,
+                name: "Kingston Fury Beast 16GB DDR4",
+                category: "Memorias RAM",
+                price: 215000,
+                specs: "2x8GB, 3200MHz CL16, Disipador de bajo perfil",
+                featured: false,
+                icon: `<svg class="w-12 h-12 text-purple-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 1.1.9 2 2 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2zm4 4h2m4 0h2m-8 4h8"/></svg>`
+            },
+            {
+                id: 7,
+                name: "Samsung 990 PRO 2TB NVMe",
+                category: "Almacenamiento",
+                price: 740000,
+                specs: "SSD M.2 PCIe 4.0, Lectura hasta 7,450 MB/s",
+                featured: true,
+                icon: `<svg class="w-12 h-12 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>`
+            },
+            {
+                id: 8,
+                name: "WD Black SN850X 1TB",
+                category: "Almacenamiento",
+                price: 390000,
+                specs: "SSD M.2 NVMe PCIe 4.0, Ideal para Gaming",
+                featured: false,
+                icon: `<svg class="w-12 h-12 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>`
+            }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+        let currentCategory = 'Todos';
+
+        // 2. NAVEGACIÓN ENTRE VISTAS (SPA)
+        function navigateTo(viewId) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Mostrar vista seleccionada
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Actualizar estado activo en navegación desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-cyan-400', 'bg-slate-900');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById(`nav-${viewId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-cyan-400', 'bg-slate-900');
+                activeBtn.classList.remove('text-slate-300');
+            }
+
+            // Si va al carrito, renderizarlo
+            if (viewId === 'cart') {
+                renderCart();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 3. RENDERIZADO DE PRODUCTOS
+        function createProductCard(product) {
+            return `
+                <div class="flex flex-col justify-between p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 transition-all group">
+                    <div>
+                        <div class="h-32 rounded-xl bg-slate-950 border border-slate-800/80 flex items-center justify-center mb-4 group-hover:scale-[1.02] transition-transform">
+                            ${product.icon}
+                        </div>
+                        <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">${product.category}</span>
+                        <h3 class="text-base font-bold text-white mt-1 mb-2">${product.name}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-4">${product.specs}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+                        <span class="text-base sm:text-lg font-extrabold text-white">${formatCOP(product.price)}</span>
+                        <button onclick="addToCart(${product.id})" class="px-3.5 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500 text-cyan-400 hover:text-slate-950 font-semibold text-xs transition-all border border-cyan-500/30">
+                            + Agregar
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeatured() {
+            const container = document.getElementById('featured-products-grid');
+            const featured = products.filter(p => p.featured);
+            container.innerHTML = featured.map(createProductCard).join('');
+        }
+
+        function filterCatalog(category) {
+            currentCategory = category;
+
+            // Actualizar botones de filtro
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent === category) {
+                    btn.classList.add('bg-cyan-500', 'text-slate-950');
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                } else {
+                    btn.classList.remove('bg-cyan-500', 'text-slate-950');
+                    btn.classList.add('bg-slate-800', 'text-slate-300');
+                }
+            });
+
+            const container = document.getElementById('catalog-grid');
+            const filtered = category === 'Todos' ? products : products.filter(p => p.category === category);
+            container.innerHTML = filtered.map(createProductCard).join('');
+        }
+
+        // 4. LÓGICA DEL CARRITO
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartBadge();
+            showToast(`"${product.name}" agregado al carrito`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+        }
+
+        function renderCart() {
+            const emptyState = document.getElementById('cart-empty');
+            const contentState = document.getElementById('cart-content');
+            const listContainer = document.getElementById('cart-items-list');
+
+            if (cart.length === 0) {
+                emptyState.classList.remove('hidden');
+                contentState.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            contentState.classList.remove('hidden');
+
+            listContainer.innerHTML = cart.map(item => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-16 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                            ${item.icon}
+                        </div>
+                        <div>
+                            <span class="text-xs text-cyan-400 font-medium">${item.category}</span>
+                            <h3 class="text-sm font-bold text-white">${item.name}</h3>
+                            <p class="text-sm font-semibold text-slate-300 mt-0.5">${formatCOP(item.price)}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end space-x-4">
+                        <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="px-3 py-1.5 text-slate-300 hover:text-white font-bold">-</button>
+                            <span class="px-3 text-sm font-semibold text-white">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="px-3 py-1.5 text-slate-300 hover:text-white font-bold">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="p-2 text-slate-400 hover:text-rose-400 transition-colors" title="Eliminar">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Cálculos en COP (envío gratis desde $1.500.000 COP)
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal >= 1500000 ? 0 : 25000;
+            const total = subtotal + shipping;
+
+            document.getElementById('cart-subtotal').textContent = formatCOP(subtotal);
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? '¡Gratis!' : formatCOP(shipping);
+            document.getElementById('cart-total').textContent = formatCOP(total);
+        }
+
+        // 5. PROCESO DE PAGO SIMULADO
+        function toggleCardFields() {
+            const method = document.getElementById('pay-method').value;
+            const cardFields = document.getElementById('card-fields');
+            if (method === 'Tarjeta Ficticia') {
+                cardFields.classList.remove('hidden');
+            } else {
+                cardFields.classList.add('hidden');
+            }
+        }
+
+        function processSimulatedPayment(event) {
+            event.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('pay-name').value;
+            const method = document.getElementById('pay-method').value;
+            const totalText = document.getElementById('cart-total').textContent;
+            const randomOrder = '#NT-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Llenar modal de comprobante
+            document.getElementById('receipt-order').textContent = randomOrder;
+            document.getElementById('receipt-name').textContent = name;
+            document.getElementById('receipt-method').textContent = method;
+            document.getElementById('receipt-total').textContent = totalText;
+
+            // Mostrar modal
+            document.getElementById('receipt-modal').classList.remove('hidden');
+
+            // Vaciar carrito y formulario
+            cart = [];
+            updateCartBadge();
+            document.getElementById('checkout-form').reset();
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+            navigateTo('home');
+        }
+
+        // 6. FORMULARIO DE CONTACTO
+        function submitContactForm(event) {
+            event.preventDefault();
+            document.getElementById('contact-form').reset();
+            const successBox = document.getElementById('contact-success');
+            successBox.classList.remove('hidden');
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 5000);
+        }
+
+        // 7. NOTIFICACIÓN TOAST
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeatured();
+            filterCatalog('Todos');
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
